@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For My Thaw</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: radial-gradient(circle, #ffccd5, #ffb3c1);
+        font-family: "Helvetica Neue", Arial, sans-serif;
+        overflow: hidden;
+      }
+
+      /* Step 1: Notification Style */
+      #step1 {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 30px;
+        border-radius: 25px;
+        box-shadow: 0 15px 35px rgba(255, 77, 109, 0.3);
+        text-align: center;
+        z-index: 100;
+        backdrop-filter: blur(5px);
+        border: 2px solid #fff;
+      }
+
+      /* 3D Pulsing Heart Container */
+      .heart-wrapper {
+        display: none;
+        background: linear-gradient(145deg, #ffffff, #ffeef2);
+        height: 450px;
+        width: 450px;
+        position: relative;
+        transform: rotate(-45deg);
+        justify-content: center;
+        align-items: center;
+        /* 3D Shadows */
+        box-shadow: 20px 20px 60px #d9a3ae, -10px -10px 30px #ffffff;
+        animation: beat 1.2s infinite;
+      }
+
+      @keyframes beat {
+        0% {
+          transform: rotate(-45deg) scale(1);
+        }
+        50% {
+          transform: rotate(-45deg) scale(1.05);
+        }
+        100% {
+          transform: rotate(-45deg) scale(1);
+        }
+      }
+
+      .heart-wrapper::after,
+      .heart-wrapper::before {
+        content: "";
+        background: inherit;
+        border-radius: 50%;
+        height: 450px;
+        width: 450px;
+        position: absolute;
+      }
+      .heart-wrapper::after {
+        top: -225px;
+        left: 0;
+      }
+      .heart-wrapper::before {
+        left: 225px;
+        top: 0;
+      }
+
+      .content {
+        transform: rotate(45deg);
+        z-index: 10;
+        text-align: center;
+        width: 380px;
+        padding: 20px;
+      }
+
+      /* Buttons */
+      .btn {
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+        margin: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      #startBtn {
+        background: #ff4d6d;
+        color: white;
+        padding: 15px 30px;
+        font-size: 18px;
+      }
+      #yesBtn {
+        background: linear-gradient(to right, #ff4d6d, #ff758c);
+        color: white;
+        padding: 15px 40px;
+        font-size: 24px;
+      }
+      #noBtn {
+        background: #adb5bd;
+        color: white;
+        padding: 12px 20px;
+        font-size: 16px;
+      }
+
+      /* Sparkles and Hearts */
+      .sparkle {
+        position: absolute;
+        pointer-events: none;
+        animation: fly linear infinite;
+        z-index: -1;
+      }
+
+      @keyframes fly {
+        0% {
+          transform: translateY(100vh) scale(0) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-10vh) scale(1.2) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="step1">
+      <p style="color: #ff4d6d; font-weight: bold; font-size: 1.2rem">
+        📩 New Message from "Phaung Phaung"
+      </p>
+      <button id="startBtn" class="btn" onclick="goToStep2()">
+        Dr ly ko nhate lyk baby
+      </button>
+    </div>
+
+    <div id="heartContainer" class="heart-wrapper">
+      <div class="content">
+        <div id="step2Content">
+          <h2
+            style="color: #ff4d6d; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1)"
+          >
+            Happy Valentine's Day ❤️
+          </h2>
+          <p
+            id="questionText"
+            style="font-weight: bold; color: #555; font-size: 20px"
+          >
+            Koe Ko ko chit la?
+          </p>
+          <div id="btnGroup">
+            <button id="yesBtn" class="btn" onclick="goToStep3()">
+              Chit tl
+            </button>
+            <button id="noBtn" class="btn" onclick="shrinkNo()">
+              Chit Pa Pu
+            </button>
+          </div>
+        </div>
+
+        <div id="step3Content" class="hidden">
+          <h2 style="color: #ff4d6d">Koe ko ll ayn ayn chit tl nor 🥰</h2>
+          <p
+            style="
+              color: #555;
+              font-size: 18px;
+              line-height: 1.6;
+              font-weight: bold;
+            "
+          >
+            V-Day mhr tutu m shi pay nai tk atwt tg pan pa dl nor Thaw ❤️
+          </p>
+          <button
+            class="btn"
+            style="
+              background: none;
+              color: #ff4d6d;
+              border: 1px solid #ff4d6d;
+              font-size: 12px;
+            "
+            onclick="location.reload()"
+          >
+            Back to Start
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      let clickCount = 0;
+      let noSize = 1;
+
+      function goToStep2() {
+        document.getElementById("step1").classList.add("hidden");
+        document.getElementById("heartContainer").style.display = "flex";
+        // Start the sparkle engine
+        setInterval(createSparkle, 150);
+      }
+
+      function shrinkNo() {
+        clickCount++;
+        const noBtn = document.getElementById("noBtn");
+        const question = document.getElementById("questionText");
+
+        if (clickCount < 4) {
+          noSize -= 0.2;
+          noBtn.style.transform = `scale(${noSize})`;
+        }
+
+        if (clickCount >= 3) {
+          question.innerHTML =
+            "Ma chit yin kite mhr! 😠<br><span style='font-size:12px'>(Say yes baby!)</span>";
+          question.style.color = "red";
+        }
+      }
+
+      function goToStep3() {
+        document.getElementById("step2Content").classList.add("hidden");
+        document.getElementById("step3Content").classList.remove("hidden");
+        // Fireworks effect
+        setInterval(createSparkle, 30);
+      }
+
+      function createSparkle() {
+        const sparkle = document.createElement("div");
+        sparkle.classList.add("sparkle");
+
+        // Randomly choose between heart and star
+        const types = ["❤️", "⭐", "✨", "💖"];
+        sparkle.innerHTML = types[Math.floor(Math.random() * types.length)];
+
+        sparkle.style.left = Math.random() * 100 + "vw";
+        sparkle.style.fontSize = Math.random() * 15 + 10 + "px";
+        sparkle.style.color = Math.random() > 0.5 ? "#ff4d6d" : "#ffd700"; // Pink or Gold
+        sparkle.style.animationDuration = Math.random() * 2 + 2 + "s";
+
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 4000);
+      }
+    </script>
+  </body>
+</html>
